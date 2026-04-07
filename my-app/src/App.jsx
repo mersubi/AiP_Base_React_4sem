@@ -1,101 +1,101 @@
-import React, { useState } from 'react'; // ВАЖНО: эта строка должна быть самой первой
+import React, { useState } from 'react';
+import { nanoid } from 'nanoid';
+import uuid from 'react-uuid';
 
 function App() {
-  // --- СОСТОЯНИЯ ДЛЯ ИНТЕРАКТИВА ---
-  const [isAdult, setIsAdult] = useState(true);
-  const [isAdmin, setIsAdmin] = useState(true);
-  const [userAge, setUserAge] = useState(20);
-  const [isAuth, setIsAuth] = useState(true);
-  const [isAuthInv, setIsAuthInv] = useState(false);
 
-  // --- ЛОГИКА ФУНКЦИЙ ---
-  const getDigitsSum = (num) => {
-    return String(num).split('').reduce((sum, d) => sum + Number(d), 0);
-  };
+  // --- МОДУЛЬ «ФОРМИРОВАНИЕ ТЕГОВ» ---
 
-  const handleEvent = (event) => {
-    console.log("Объект события:", event);
-    console.log("Целевой элемент:", event.target);
-  };
+  // Теги в массивах JSX №1
+  const arr1 = [<li>1</li>, <li>2</li>, <li>3</li>, <li>4</li>, <li>5</li>];
 
-  const funcParam = (arg1, event, arg2) => {
-    console.log("Аргумент 1:", arg1);
-    console.log("Event:", event);
-    console.log("Аргумент 2:", arg2);
-  };
+  // Формирование массива в цикле №1
+  const arr2 = [];
+  for (let i = 1; i <= 5; i++) {
+    arr2.push(<li key={i}>{i}</li>);
+  }
+
+  // Из массива данных №1
+  const arr3 = ['a', 'b', 'c', 'd', 'e'];
+  const res3 = arr3.map((item, index) => <li key={index}>{item}</li>);
+
+  // Вывод массива объектов №1
+  const users = [
+    { id: 1, name: 'user1', surn: 'surn1', age: 30 },
+    { id: 2, name: 'user2', surn: 'surn2', age: 31 },
+    { id: 3, name: 'user3', surn: 'surn3', age: 32 },
+  ];
+
+  // Таблица пользователей
+  const rows = users.map((user) => (
+    <tr key={user.id}>
+      <td>{user.name}</td>
+      <td>{user.surn}</td>
+      <td>{user.age}</td>
+    </tr>
+  ));
+
+  // --- МОДУЛЬ «УНИКАЛЬНЫЕ ID» ---
+
+  // Реализация функций генерации
+  const idNanoid = () => nanoid();
+  const idUuid = () => uuid();
+
+  // Массив юзеров с генерацией ID №1
+  const usersWithIds = [
+    { id: idNanoid(), name: 'Emir' },
+    { id: idNanoid(), name: 'Ivan' },
+    { id: idNanoid(), name: 'Alice' }
+  ];
 
   return (
-    <div style={{ padding: '30px', fontFamily: 'sans-serif', backgroundColor: '#1212d6' }}>
-      <h1 style={{ color: '#333' }}>МОДУЛЬ «УСЛОВИЯ»</h1>
+    <div style={{ padding: '30px', fontFamily: 'sans-serif' }}>
+      <h1>Модуль «Формирование тегов»</h1>
 
-      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
-        <h3>Показ по условию в React. №1</h3>
-        {isAdult ? <p>Вам уже есть 18 лет ✅</p> : <p>Вам еще нет 18 лет ❌</p>}
-        <button onClick={() => setIsAdult(!isAdult)}>Переключить isAdult</button>
+      <section>
+        <h3>Задание №1 (Массив тегов)</h3>
+        <ul>{arr1}</ul>
+      </section>
+      <hr />
+
+      <section>
+        <h3>Задание №1 (Цикл for)</h3>
+        <ul>{arr2}</ul>
+      </section>
+      <hr />
+
+      <section>
+        <h3>Задание №1 (Метод map)</h3>
+        <ul>{res3}</ul>
+      </section>
+      <hr />
+
+      <section>
+        <h3>Вывод объектов в таблицу</h3>
+        <table border="1" cellPadding="5">
+          <thead>
+            <tr><th>Имя</th><th>Фамилия</th><th>Возраст</th></tr>
+          </thead>
+          <tbody>{rows}</tbody>
+        </table>
       </section>
 
-      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
-        <h3>Условия для возврата тега в JSX. №1</h3>
-        {isAdmin && (
-          <div style={{ color: 'green', fontWeight: 'bold' }}>
-            <p>Админ авторизован. Панель управления открыта.</p>
-          </div>
-        )}
-        <button onClick={() => setIsAdmin(!isAdmin)}>
-          {isAdmin ? "Выйти" : "Войти как админ"}
-        </button>
+      <hr />
+      <h1>Модуль «Уникальные id»</h1>
+
+      <section>
+        <h3>Генерация через nanoid и uuid</h3>
+        <p>Пример nanoid: <strong>{idNanoid()}</strong></p>
+        <p>Пример uuid: <strong>{idUuid()}</strong></p>
       </section>
 
-      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
-        <h3>Тернарный оператор в JSX. №1</h3>
-        <p>Текущий возраст: <strong>{userAge}</strong></p>
-        {userAge > 18 ? <p>Доступ разрешен</p> : <p>Доступ запрещен!</p>}
-        <button onClick={() => setUserAge(12)}>Мне 12 лет</button>
-        <button onClick={() => setUserAge(25)} style={{ marginLeft: '10px' }}>Мне 25 лет</button>
-      </section>
-
-      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
-        <h3>Использование оператора && в JSX. №1</h3>
-        {isAuth && <p>✅ Вы успешно авторизованы</p>}
-        <button onClick={() => setIsAuth(!isAuth)}>Войти / Выйти</button>
-      </section>
-
-      <section style={{ background: '#f207bc0ff', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
-        <h3>Инвертирование условий в JSX. №1</h3>
-        {!isAuthInv && <p>⚠️ Пожалуйста, пройдите авторизацию</p>}
-        <button onClick={() => setIsAuthInv(!isAuthInv)}>Переключить статус</button>
-      </section>
-
-      <br />
-      <h1 style={{ color: '#333' }}>МОДУЛЬ «ФУНКЦИИ»</h1>
-
-      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
-        <h3>Использование функций в React. №1</h3>
-        <p>Сумма цифр числа 123: <strong>{getDigitsSum(123)}</strong></p>
-      </section>
-
-      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
-        <h3>Навешивание событий. №1</h3>
-        <button onClick={() => alert(1)}>act1</button>
-        <button onClick={() => alert(2)} style={{ marginLeft: '10px' }}>act2</button>
-      </section>
-
-      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
-        <h3>Параметры в функции. №1</h3>
-        <button onClick={() => alert('Сообщение 1')}>Кнопка 1</button>
-        <button onClick={() => alert('Сообщение 2')} style={{ marginLeft: '10px' }}>Кнопка 2</button>
-      </section>
-
-      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
-        <h3>Объект Event (Консоль F12). №1, №2</h3>
-        <button onClick={handleEvent}>Нажми и проверь консоль</button>
-      </section>
-
-      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
-        <h3>Event + Параметры. №4</h3>
-        <button onClick={(e) => funcParam("Старт", e, "Финиш")}>
-          Передать данные и Event
-        </button>
+      <section>
+        <h3>Юзеры с сгенерированными ID</h3>
+        <ul>
+          {usersWithIds.map(user => (
+            <li key={user.id}>ID: {user.id} | Name: {user.name}</li>
+          ))}
+        </ul>
       </section>
     </div>
   );
