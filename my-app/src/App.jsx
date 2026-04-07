@@ -1,280 +1,102 @@
-import React from "react";
+import React, { useState } from 'react'; // ВАЖНО: эта строка должна быть самой первой
 
 function App() {
-  // --- Введение в язык JSX в React ---
-  // №1
-  const task1_1 = <div>Новый измененный текст</div>;
+  // --- СОСТОЯНИЯ ДЛЯ ИНТЕРАКТИВА ---
+  const [isAdult, setIsAdult] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(true);
+  const [userAge, setUserAge] = useState(20);
+  const [isAuth, setIsAuth] = useState(true);
+  const [isAuthInv, setIsAuthInv] = useState(false);
 
-  // №2
-  const task1_2 = (
-    <div>
-      <p>Первый абзац текста.</p>
-      <p>Второй абзац текста.</p>
-    </div>
-  );
+  // --- ЛОГИКА ФУНКЦИЙ ---
+  const getDigitsSum = (num) => {
+    return String(num).split('').reduce((sum, d) => sum + Number(d), 0);
+  };
 
-  // №3
-  const task1_3 = (
-    <div>
-      <p className="first-paragraph">Текст с классом 1.</p>
-      <p className="second-paragraph">Текст с классом 2.</p>
-    </div>
-  );
+  const handleEvent = (event) => {
+    console.log("Объект события:", event);
+    console.log("Целевой элемент:", event.target);
+  };
 
-  // --- Возврат вложенных тегов JSX функциями ---
-  // №1
-  const task2_1 = (
-    <ul>
-      <li>Пункт 1</li>
-      <li>Пункт 2</li>
-      <li>Пункт 3</li>
-      <li>Пункт 4</li>
-      <li>Пункт 5</li>
-      <li>Пункт 6</li>
-      <li>Пункт 7</li>
-      <li>Пункт 8</li>
-      <li>Пункт 9</li>
-      <li>Пункт 10</li>
-    </ul>
-  );
-
-  // --- Особенности возврата нескольких тегов в JSX ---
-  // №1
-  const task3_1 = (
-    <>
-      <ul>
-        <li>text1</li>
-        <li>text2</li>
-        <li>text3</li>
-      </ul>
-      <ul>
-        <li>text1</li>
-        <li>text2</li>
-        <li>text3</li>
-      </ul>
-    </>
-  );
-
-  // --- Правила возврата функцией при сносе тега вниз в JSX ---
-  // №1
-  const task4_1 = (
-    <ul>
-      <li>text1</li>
-      <li>text2</li>
-      <li>text3</li>
-    </ul>
-  );
-
-  // --- Возврат незакрытого тега JSX ---
-  // №1
-  const task5_1 = <input />;
-
-  // --- Возврат функцией пустого тега в JSX ---
-  // №1
-  const task6_1 = (
-    <>
-      <input />
-      <input />
-      <input />
-    </>
-  );
-
-  // --- Вставка значений переменных и констант в JSX ---
-  // №1
-  const str1 = "text1";
-  const str2 = "text2";
-  const task7_1 = (
-    <div>
-      <p>{str1}</p>
-      <p>{str2}</p>
-    </div>
-  );
-
-  // --- Нюансы при вставке значений переменных ---
-  // №1
-  const name_user = "Emir";
-  const age_user = "20";
-  const task8_1 = (
-    <div>
-      name: {name_user}
-      <br />
-      age: {age_user}
-    </div>
-  );
-
-  // --- Вставка массивов в JSX ---
-  // №1
-  const arr = [1, 2, 3, 4, 5];
-  const task9_1 = (
-    <ul>
-      <li>{arr[0]}</li>
-      <li>{arr[1]}</li>
-      <li>{arr[2]}</li>
-      <li>{arr[3]}</li>
-      <li>{arr[4]}</li>
-    </ul>
-  );
-
-  // --- Вставка объектов в JSX ---
-  // №1
-  const obj = { name: "john", surname: "smit" };
-  const task10_1 = (
-    <p>
-      name: <span>{obj.name}</span>, <br />
-      surname: <span>{obj.surname}</span>
-    </p>
-  );
-
-  // --- Вставка переменных и констант в атрибуты тегов в JSX ---
-  // №1
-  const attr = "block";
-  const task11_1 = <div id={attr}>текст с id="block"</div>;
-
-  // --- Особенности хранения нескольких тегов в константах JSX ---
-  // №1
-  const li1 = <li>text1</li>;
-  const li2 = <li>text2</li>;
-  const li3 = <li>text3</li>;
-  const task12_1 = (
-    <ul>
-      {li1}
-      {li2}
-      {li3}
-    </ul>
-  );
-
-  // --- Теги на разных строках в JSX ---
-  // №1
-  const items = (
-    <>
-      <li>text1</li>
-      <li>text2</li>
-      <li>text3</li>
-    </>
-  );
-
-  // --- Закрытость тегов JSX ---
-  // №1
-  const task15_1 = (
-    <div>
-      <input />
-      <br />
-      <input />
-      <br />
-      <input />
-    </div>
-  );
-
-  // --- Корректность верстки в React ---
-  // №1
-  const task16_1 = (
-    <table border="1">
-      <thead>
-        <tr>
-          <th>Col 1</th>
-          <th>Col 2</th>
-          <th>Col 3</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>1.1</td>
-          <td>1.2</td>
-          <td>1.3</td>
-        </tr>
-        <tr>
-          <td>2.1</td>
-          <td>2.2</td>
-          <td>2.3</td>
-        </tr>
-        <tr>
-          <td>3.1</td>
-          <td>3.2</td>
-          <td>3.3</td>
-        </tr>
-      </tbody>
-    </table>
-  );
+  const funcParam = (arg1, event, arg2) => {
+    console.log("Аргумент 1:", arg1);
+    console.log("Event:", event);
+    console.log("Аргумент 2:", arg2);
+  };
 
   return (
-    <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
-      <h2>Введение в язык JSX в React</h2>
-      <h4>Задание №1</h4>
-      {task1_1}
-      <h4>Задание №2</h4>
-      {task1_2}
-      <h4>Задание №3</h4>
-      {task1_3}
-      <hr />
+    <div style={{ padding: '30px', fontFamily: 'sans-serif', backgroundColor: '#1212d6' }}>
+      <h1 style={{ color: '#333' }}>МОДУЛЬ «УСЛОВИЯ»</h1>
 
-      <h2>Возврат вложенных тегов JSX функциями</h2>
-      <h4>Задание №1</h4>
-      {task2_1}
-      <hr />
+      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
+        <h3>Показ по условию в React. №1</h3>
+        {isAdult ? <p>Вам уже есть 18 лет ✅</p> : <p>Вам еще нет 18 лет ❌</p>}
+        <button onClick={() => setIsAdult(!isAdult)}>Переключить isAdult</button>
+      </section>
 
-      <h2>Особенности возврата нескольких тегов в JSX</h2>
-      <h4>Задание №1</h4>
-      {task3_1}
-      <hr />
+      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
+        <h3>Условия для возврата тега в JSX. №1</h3>
+        {isAdmin && (
+          <div style={{ color: 'green', fontWeight: 'bold' }}>
+            <p>Админ авторизован. Панель управления открыта.</p>
+          </div>
+        )}
+        <button onClick={() => setIsAdmin(!isAdmin)}>
+          {isAdmin ? "Выйти" : "Войти как админ"}
+        </button>
+      </section>
 
-      <h2>Правила возврата функцией при сносе тега вниз в JSX</h2>
-      <h4>Задание №1</h4>
-      {task4_1}
-      <hr />
+      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
+        <h3>Тернарный оператор в JSX. №1</h3>
+        <p>Текущий возраст: <strong>{userAge}</strong></p>
+        {userAge > 18 ? <p>Доступ разрешен</p> : <p>Доступ запрещен!</p>}
+        <button onClick={() => setUserAge(12)}>Мне 12 лет</button>
+        <button onClick={() => setUserAge(25)} style={{ marginLeft: '10px' }}>Мне 25 лет</button>
+      </section>
 
-      <h2>Возврат незакрытого тега JSX</h2>
-      <h4>Задание №1</h4>
-      {task5_1}
-      <hr />
+      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
+        <h3>Использование оператора && в JSX. №1</h3>
+        {isAuth && <p>✅ Вы успешно авторизованы</p>}
+        <button onClick={() => setIsAuth(!isAuth)}>Войти / Выйти</button>
+      </section>
 
-      <h2>Возврат функцией пустого тега в JSX</h2>
-      <h4>Задание №1</h4>
-      {task6_1}
-      <hr />
+      <section style={{ background: '#f207bc0ff', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
+        <h3>Инвертирование условий в JSX. №1</h3>
+        {!isAuthInv && <p>⚠️ Пожалуйста, пройдите авторизацию</p>}
+        <button onClick={() => setIsAuthInv(!isAuthInv)}>Переключить статус</button>
+      </section>
 
-      <h2>Вставка значений переменных и констант в JSX</h2>
-      <h4>Задание №1</h4>
-      {task7_1}
-      <hr />
+      <br />
+      <h1 style={{ color: '#333' }}>МОДУЛЬ «ФУНКЦИИ»</h1>
 
-      <h2>Нюансы при вставке значений переменных</h2>
-      <h4>Задание №1</h4>
-      {task8_1}
-      <hr />
+      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
+        <h3>Использование функций в React. №1</h3>
+        <p>Сумма цифр числа 123: <strong>{getDigitsSum(123)}</strong></p>
+      </section>
 
-      <h2>Вставка массивов в JSX</h2>
-      <h4>Задание №1</h4>
-      {task9_1}
-      <hr />
+      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
+        <h3>Навешивание событий. №1</h3>
+        <button onClick={() => alert(1)}>act1</button>
+        <button onClick={() => alert(2)} style={{ marginLeft: '10px' }}>act2</button>
+      </section>
 
-      <h2>Вставка объектов в JSX</h2>
-      <h4>Задание №1</h4>
-      {task10_1}
-      <hr />
+      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
+        <h3>Параметры в функции. №1</h3>
+        <button onClick={() => alert('Сообщение 1')}>Кнопка 1</button>
+        <button onClick={() => alert('Сообщение 2')} style={{ marginLeft: '10px' }}>Кнопка 2</button>
+      </section>
 
-      <h2>Вставка переменных и констант в атрибуты тегов в JSX</h2>
-      <h4>Задание №1</h4>
-      {task11_1}
-      <hr />
+      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
+        <h3>Объект Event (Консоль F12). №1, №2</h3>
+        <button onClick={handleEvent}>Нажми и проверь консоль</button>
+      </section>
 
-      <h2>Особенности хранения нескольких тегов в константах JSX</h2>
-      <h4>Задание №1</h4>
-      {task12_1}
-      <hr />
-
-      <h2>Теги на разных строках в JSX</h2>
-      <h4>Задание №1</h4>
-      <ul>{items}</ul>
-      <hr />
-
-      <h2>Закрытость тегов JSX</h2>
-      <h4>Задание №1</h4>
-      {task15_1}
-      <hr />
-
-      <h2>Корректность верстки в React</h2>
-      <h4>Задание №1</h4>
-      {task16_1}
+      <section style={{ background: '#207bc0', padding: '15px', borderRadius: '8px', marginBottom: '10px', border: '1px solid #ddd' }}>
+        <h3>Event + Параметры. №4</h3>
+        <button onClick={(e) => funcParam("Старт", e, "Финиш")}>
+          Передать данные и Event
+        </button>
+      </section>
     </div>
   );
 }
