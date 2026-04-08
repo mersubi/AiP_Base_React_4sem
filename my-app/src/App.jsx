@@ -1,72 +1,114 @@
 import React, { useState } from 'react';
+import { nanoid } from 'nanoid';
 
 function App() {
   // ==========================================
-  // --- МОДУЛЬ «СТЕЙТЫ» ---
+  // --- МОДУЛЬ «ФОРМЫ» ---
   // ==========================================
 
-  // Использование стейтов. №1 
-  // Создаем стейты для имени, фамилии и возраста с начальными значениями
-  const [name, setName] = useState('Иван');
-  const [surname, setSurname] = useState('Иванов');
-  const [age, setAge] = useState(25);
+  // Работа с текстовыми инпутами №1, №2, №3
+  const [value1, setValue1] = useState('');
+  const [value2, setValue2] = useState('');
 
-  // Реактивность стейтов. №1 
-  // Стейты для изменения имени и фамилии кнопками
-  const [nameReactive, setNameReactive] = useState('Emir');
-  const [surnameReactive, setSurnameReactive] = useState('Lastname');
+  // Работа с textarea №1
+  const [text, setText] = useState('');
 
-  // Логическое значение в стейте. №1 и №2 
-  // Стейт для статуса блокировки пользователя
-  const [isBanned, setIsBanned] = useState(false);
+  // Работа с чекбоксами №1, №2
+  const [checked, setChecked] = useState(true);
 
-  // Счетчик на стейтах. №1 
-  // Стейт для числа (возраста), который можно увеличивать и уменьшать
-  const [count, setCount] = useState(0);
+  // Работа с селектами №1
+  const [selected, setSelected] = useState('city2');
+  const cities = ['city1', 'city2', 'city3', 'city4'];
+
+  // Работа с радиокнопками №1
+  const [radio, setRadio] = useState('1');
+
+  // ==========================================
+  // --- МОДУЛЬ «ДАННЫЕ» ---
+  // ==========================================
+
+  // Редактирование и удаление в массиве объектов
+  const [users, setUsers] = useState([
+    { id: nanoid(), name: 'user1', age: 30 },
+    { id: nanoid(), name: 'user2', age: 31 },
+    { id: nanoid(), name: 'user3', age: 32 },
+  ]);
+
+  // Добавление в массив объектов
+  const [newName, setNewName] = useState('');
+  const [newAge, setNewAge] = useState('');
+
+  const addUser = () => {
+    const newUser = { id: nanoid(), name: newName, age: newAge };
+    setUsers([...users, newUser]);
+    setNewName('');
+    setNewAge('');
+  };
+
+  const deleteUser = (id) => {
+    setUsers(users.filter(user => user.id !== id));
+  };
 
   return (
-    <div style={{ padding: '30px', fontFamily: 'sans-serif', lineHeight: '1.6' }}>
-      <h1>Модуль «СТЕЙТЫ» </h1>
+    <div style={{ padding: '30px', fontFamily: 'sans-serif' }}>
+      <h1>МОДУЛЬ «ФОРМЫ»</h1>
 
-      {/* Задание: Использование стейтов №1 */}
-      <section style={{ marginBottom: '20px', borderBottom: '1px solid #ccc' }}>
-        <h3>Использование стейтов (Вывод данных). №1 </h3>
-        <p>Имя: <span>{name}</span></p>
-        <p>Фамилия: <span>{surname}</span></p>
-        <p>Возраст: <span>{age}</span></p>
+      <section>
+        <h3>Текстовые инпуты (Складывание чисел)</h3>
+        <input value={value1} onChange={e => setValue1(e.target.value)} placeholder="Число 1" />
+        <input value={value2} onChange={e => setValue2(e.target.value)} placeholder="Число 2" />
+        <p>Результат: {Number(value1) + Number(value2)}</p>
       </section>
+      <hr />
 
-      {/* Задание: Реактивность стейтов №1 */}
-      <section style={{ marginBottom: '20px', borderBottom: '1px solid #ccc' }}>
-        <h3>Реактивность стейтов (Изменение по кнопке). №1 </h3>
-        <p>Текущий юзер: <span>{nameReactive} {surnameReactive}</span></p>
-        <button onClick={() => setNameReactive('Александр')}>Изменить имя</button>
-        <button onClick={() => setSurnameReactive('Петров')} style={{ marginLeft: '10px' }}>
-          Изменить фамилию
-        </button>
+      <section>
+        <h3>Работа с Textarea</h3>
+        <textarea value={text} onChange={e => setText(e.target.value)} />
+        <p>Транслит: {text.toUpperCase()}</p>
       </section>
+      <hr />
 
-      {/* Задание: Логическое значение №1 и №2 */}
-      <section style={{ marginBottom: '20px', borderBottom: '1px solid #ccc' }}>
-        <h3>Логическое значение (Бан/Разбан). №1, №2 </h3>
-        <p>Статус: <span>{isBanned ? 'Забанен ' : 'Активен '}</span></p>
-
-        {/* Отображаем только нужную кнопку в зависимости от состояния стейта */}
-        {isBanned ? (
-          <button onClick={() => setIsBanned(false)}>Разбанить пользователя</button>
-        ) : (
-          <button onClick={() => setIsBanned(true)}>Забанить пользователя</button>
-        )}
+      <section>
+        <h3>Работа с Checkbox</h3>
+        <input type="checkbox" checked={checked} onChange={() => setChecked(!checked)} />
+        <p>Состояние: {checked ? 'отмечен ✅' : 'не отмечен ❌'}</p>
       </section>
+      <hr />
 
-      {/* Задание: Счетчик на стейтах №1 */}
-      <section style={{ marginBottom: '20px' }}>
-        <h3>Счетчик (Увеличение/Уменьшение возраста). №1 </h3>
-        <p>Значение числа: <strong>{count}</strong></p>
-        <button onClick={() => setCount(count + 1)}>Увеличить на 1</button>
-        <button onClick={() => setCount(count - 1)} style={{ marginLeft: '10px' }}>
-          Уменьшить на 1
-        </button>
+      <section>
+        <h3>Работа с Select</h3>
+        <select value={selected} onChange={e => setSelected(e.target.value)}>
+          {cities.map((city, index) => <option key={index}>{city}</option>)}
+        </select>
+        <p>Выбрано: {selected}</p>
+      </section>
+      <hr />
+
+      <section>
+        <h3>Работа с Radio</h3>
+        <input type="radio" name="radio" value="1" checked={radio === '1'} onChange={e => setRadio(e.target.value)} /> 1
+        <input type="radio" name="radio" value="2" checked={radio === '2'} onChange={e => setRadio(e.target.value)} /> 2
+        <p>Выбран вариант: {radio}</p>
+      </section>
+      <hr />
+
+      <h1>МОДУЛЬ «ДАННЫЕ»</h1>
+
+      <section>
+        <h3>Список пользователей (Удаление и Редактирование)</h3>
+        <ul>
+          {users.map(user => (
+            <li key={user.id}>
+              <span>{user.name}, {user.age} лет </span>
+              <button onClick={() => deleteUser(user.id)}>Удалить</button>
+            </li>
+          ))}
+        </ul>
+
+        <h4>Добавить нового:</h4>
+        <input value={newName} onChange={e => setNewName(e.target.value)} placeholder="Имя" />
+        <input value={newAge} onChange={e => setNewAge(e.target.value)} placeholder="Возраст" />
+        <button onClick={addUser}>Добавить юзера</button>
       </section>
     </div>
   );
