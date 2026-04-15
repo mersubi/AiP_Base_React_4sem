@@ -1,0 +1,28 @@
+.appWrapper {
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    border: 2px solid darkblue;
+    padding: 20px;
+    background-color: #f8f9fa;
+}
+
+.appTitle {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.inputsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Общий класс с тенью для переиспользования в другом файле */
+.beautyShadow {
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 5px;
+    padding: 10px;
+    outline: none;
+}

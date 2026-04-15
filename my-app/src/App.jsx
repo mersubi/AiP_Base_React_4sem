@@ -1,277 +1,241 @@
-import React, { useState } from 'react';
-import { nanoid } from 'nanoid';
+import React from 'react';
+import styled from 'styled-components';
+import './styles.css'; // Для задания №1 (Глобальный CSS)
+import appStyles from './App.module.css'; // Для последних заданий (CSS Modules)
+import inputsStyles from './Inputs.module.css'; // Для последних заданий (CSS Modules)
 
-function id() {
-  return nanoid();
-}
-
-// ============================================================
-// МОДУЛЬ «КОМПОНЕНТЫ»
-// ============================================================
-
-// 1. Пропсы — компонент Employee
-function Employee({ surname, name, patronymic, salary }) {
+// ==========================================
+// 1. Использование глобального CSS (стр. 1-2)
+// ==========================================
+export function Task1GlobalCSS() {
   return (
-    <div style={styles.card}>
-      <strong>{surname} {name} {patronymic}</strong> — зарплата: <em>{salary} ₽</em>
+    <div className="task1-container">
+      <button className="task1-btn">Кнопка 1</button>
+      <button className="task1-btn">Кнопка 2</button>
     </div>
   );
 }
 
-// 2. Дочерний компонент User — бан + редактирование стейта родителя
-function User({ id, name, surname, age, isBanned, isEdit, banUser, toggleMode, editUser }) {
-  return (
-    <tr style={{ background: isBanned ? '#ffe0e0' : 'transparent' }}>
-      <td style={styles.td}>
-        {isEdit
-          ? <input value={name} onChange={e => editUser(id, 'name', e)} style={styles.input} />
-          : <span>{name}</span>}
-      </td>
-      <td style={styles.td}>
-        {isEdit
-          ? <input value={surname} onChange={e => editUser(id, 'surname', e)} style={styles.input} />
-          : <span>{surname}</span>}
-      </td>
-      <td style={styles.td}>
-        {isEdit
-          ? <input value={age} onChange={e => editUser(id, 'age', e)} style={styles.input} />
-          : <span>{age}</span>}
-      </td>
-      <td style={styles.td}>
-        <span style={{ color: isBanned ? 'red' : 'green' }}>
-          {isBanned ? 'Забанен' : 'Активен'}
-        </span>
-      </td>
-      <td style={styles.td}>
-        <button onClick={() => banUser(id)} style={styles.btnDanger} disabled={isBanned}>Бан</button>
-        {' '}
-        <button onClick={() => toggleMode(id)} style={styles.btnEdit}>
-          {isEdit ? 'Сохранить' : 'Изменить'}
-        </button>
-      </td>
-    </tr>
-  );
-}
+// ==========================================
+// 2. Вставка данных в атрибут style из объекта (стр. 3-4)
+// ==========================================
+export function Task2ObjectStyles() {
+  const containerStyle2 = {
+    padding: '20px',
+    backgroundColor: '#f0f0f0',
+    border: '2px solid black'
+  };
 
-const initUsers = [
-  { id: id(), name: 'Иван', surname: 'Иванов', age: 25, isBanned: false, isEdit: false },
-  { id: id(), name: 'Мария', surname: 'Петрова', age: 31, isBanned: false, isEdit: false },
-  { id: id(), name: 'Алексей', surname: 'Сидоров', age: 28, isBanned: false, isEdit: false },
-];
-
-function Users() {
-  const [users, setUsers] = useState(initUsers);
-
-  function banUser(userId) {
-    setUsers(users.map(u => u.id === userId ? { ...u, isBanned: true } : u));
-  }
-
-  function toggleMode(userId) {
-    setUsers(users.map(u => u.id === userId ? { ...u, isEdit: !u.isEdit } : u));
-  }
-
-  function editUser(userId, field, event) {
-    setUsers(users.map(u => u.id === userId ? { ...u, [field]: event.target.value } : u));
-  }
+  const btnStyle2 = {
+    color: 'white',
+    backgroundColor: 'blue',
+    margin: '5px'
+  };
 
   return (
-    <table style={styles.table}>
-      <thead>
-        <tr style={styles.tableHead}>
-          <th>Имя</th><th>Фамилия</th><th>Возраст</th><th>Статус</th><th>Действия</th>
-        </tr>
-      </thead>
-      <tbody>
-        {users.map(u => (
-          <User key={u.id} {...u} banUser={banUser} toggleMode={toggleMode} editUser={editUser} />
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-// 3. Режимы через стейт дочернего компонента
-function ProductField({ id, text, type, changeField }) {
-  const [isEdit, setIsEdit] = useState(false);
-  return (
-    <td style={styles.td}>
-      {isEdit
-        ? <input value={text} onChange={e => changeField(id, type, e)} onBlur={() => setIsEdit(false)} autoFocus style={styles.input} />
-        : <span onClick={() => setIsEdit(true)} style={styles.clickable}>{text}</span>}
-    </td>
-  );
-}
-
-function Product({ id, name, cost, catg, changeField }) {
-  return (
-    <tr>
-      <ProductField id={id} text={name} type="name" changeField={changeField} />
-      <ProductField id={id} text={cost} type="cost" changeField={changeField} />
-      <ProductField id={id} text={catg} type="catg" changeField={changeField} />
-    </tr>
-  );
-}
-
-const initProds = [
-  { id: id(), name: 'Ноутбук', cost: '50000', catg: 'Электроника' },
-  { id: id(), name: 'Стул', cost: '3000', catg: 'Мебель' },
-  { id: id(), name: 'Наушники', cost: '8000', catg: 'Электроника' },
-];
-
-function Products() {
-  const [prods, setProds] = useState(initProds);
-
-  function changeField(prodId, field, event) {
-    setProds(prods.map(p => p.id === prodId ? { ...p, [field]: event.target.value } : p));
-  }
-
-  return (
-    <table style={styles.table}>
-      <thead>
-        <tr style={styles.tableHead}>
-          <th>Название</th><th>Цена (₽)</th><th>Категория</th>
-        </tr>
-      </thead>
-      <tbody>
-        {prods.map(p => <Product key={p.id} {...p} changeField={changeField} />)}
-      </tbody>
-    </table>
-  );
-}
-
-// ============================================================
-// МОДУЛЬ «КОНЦЕПЦИИ» — Подъём состояния
-// ============================================================
-function TempInp({ temp, setTemp }) {
-  return (
-    <div style={{ marginBottom: 12 }}>
-      <label style={{ fontWeight: 600, marginRight: 10 }}>Температура (°C):</label>
-      <input
-        type="number"
-        value={temp}
-        onChange={e => setTemp(Number(e.target.value))}
-        style={{ ...styles.input, width: 100 }}
-      />
+    <div style={containerStyle2}>
+      <button style={btnStyle2}>Кнопка 1</button>
+      <button style={btnStyle2}>Кнопка 2</button>
     </div>
   );
 }
 
-function Verdict({ temp }) {
-  let state, color;
-  if (temp <= 0) { state = '🧊 Лёд (твёрдое)'; color = '#3b82f6'; }
-  else if (temp < 100) { state = '💧 Вода (жидкое)'; color = '#10b981'; }
-  else { state = '💨 Пар (газообразное)'; color = '#ef4444'; }
-
-  return <p style={{ fontSize: 18, fontWeight: 700, color }}>{temp}°C → {state}</p>;
-}
-
-function Calculator() {
-  const [temp, setTemp] = useState(20);
-  return (
-    <div>
-      <TempInp temp={temp} setTemp={setTemp} />
-      <Verdict temp={temp} />
-    </div>
-  );
-}
-
-// ============================================================
-// ГЛАВНЫЙ КОМПОНЕНТ App
-// ============================================================
-function App() {
-  return (
-    <div style={{ padding: '30px', fontFamily: 'sans-serif' }}>
-
-      <h1>МОДУЛЬ «КОМПОНЕНТЫ»</h1>
-
-      <section>
-        <h3>Пропсы компонентов — компонент Employee</h3>
-        <Employee surname="Иванов" name="Иван" patronymic="Иванович" salary={80000} />
-        <Employee surname="Петрова" name="Мария" patronymic="Сергеевна" salary={95000} />
-        <Employee surname="Сидоров" name="Алексей" patronymic="Петрович" salary={70000} />
-      </section>
-      <hr />
-
-      <section>
-        <h3>Дочерние компоненты, передача стейтов, бан, редактирование — Users → User</h3>
-        <Users />
-      </section>
-      <hr />
-
-      <section>
-        <h3>Режимы через стейт дочернего компонента — кликни на ячейку для редактирования</h3>
-        <Products />
-      </section>
-      <hr />
-
-      <h1>МОДУЛЬ «КОНЦЕПЦИИ»</h1>
-
-      <section>
-        <h3>Подъём состояния (Lifting State Up) — калькулятор состояния воды</h3>
-        <Calculator />
-      </section>
-
-    </div>
-  );
-}
-
-// ============================================================
-// СТИЛИ
-// ============================================================
-const styles = {
-  card: {
-    background: '#f1f5f9',
-    borderRadius: 8,
-    padding: '10px 16px',
-    marginBottom: 8,
-    fontSize: 15,
-  },
-  table: {
-    width: '100%',
-    borderCollapse: 'collapse',
-    fontSize: 14,
-    marginTop: 8,
-  },
-  tableHead: {
-    background: '#e0e7ff',
-    fontWeight: 700,
-  },
-  td: {
-    border: '1px solid #e2e8f0',
-    padding: '7px 12px',
-    cursor: 'pointer',
-  },
-  input: {
-    border: '1px solid #6366f1',
-    borderRadius: 5,
-    padding: '3px 8px',
-    fontSize: 14,
-    outline: 'none',
-  },
-  btnDanger: {
-    background: '#ef4444',
-    color: '#fff',
-    border: 'none',
-    borderRadius: 5,
-    padding: '4px 10px',
-    cursor: 'pointer',
-    fontSize: 13,
-  },
-  btnEdit: {
-    background: '#6366f1',
-    color: '#fff',
-    border: 'none',
-    borderRadius: 5,
-    padding: '4px 10px',
-    cursor: 'pointer',
-    fontSize: 13,
-  },
-  clickable: {
-    cursor: 'pointer',
-    display: 'block',
-    minWidth: 60,
-    minHeight: 20,
-  },
+// ==========================================
+// 3. Атрибут style из отдельного файла (стр. 5-6)
+// (Имитируем импорт из styles.js прямо здесь для единого файла)
+// ==========================================
+const externalStyles = {
+  container3: { padding: '15px', border: '2px dashed red' },
+  btn3: { color: 'black', fontWeight: 'bold' }
 };
 
-export default App;
+export function Task3ExternalObjectStyles() {
+  return (
+    <div style={externalStyles.container3}>
+      <button style={externalStyles.btn3}>Кнопка 1</button>
+      <button style={externalStyles.btn3}>Кнопка 2</button>
+    </div>
+  );
+}
+
+// ==========================================
+// 4. Работа с CSS стилями напрямую в атрибуте (стр. 7)
+// ==========================================
+export function Task4DirectInlineStyles() {
+  return (
+    <div style={{ border: '3px solid green', padding: '10px' }}>
+      <button style={{ backgroundColor: 'orange', padding: '5px 10px' }}>Кнопка 1</button>
+      <button style={{ backgroundColor: 'orange', padding: '5px 10px' }}>Кнопка 2</button>
+    </div>
+  );
+}
+
+// ==========================================
+// 5. Вставка данных из переменных (стр. 8-9)
+// ==========================================
+export function Task5VariableStyles() {
+  const bdWidth = '4px';
+  const bdStyle = 'dotted';
+  const bdColor = 'purple';
+
+  const btnBg = 'teal';
+  const btnTxt = 'white';
+
+  return (
+    <div style={{ border: `${bdWidth} ${bdStyle} ${bdColor}`, padding: '20px' }}>
+      <button style={{ backgroundColor: btnBg, color: btnTxt }}>Кнопка 1</button>
+      <button style={{ backgroundColor: btnBg, color: btnTxt }}>Кнопка 2</button>
+    </div>
+  );
+}
+
+// ==========================================
+// 6. Styled Components: Базовая стилизация (стр. 10-11)
+// ==========================================
+const StyledWrapper6 = styled.div`
+  border: 2px solid brown;
+  padding: 15px;
+  background-color: #fafafa;
+`;
+
+const StyledButton6 = styled.button`
+  background-color: orangered;
+  color: white;
+  margin-right: 10px;
+`;
+
+export function Task6StyledComponents() {
+  return (
+    <StyledWrapper6>
+      <StyledButton6>Кнопка 1</StyledButton6>
+      <StyledButton6>Кнопка 2</StyledButton6>
+    </StyledWrapper6>
+  );
+}
+
+// ==========================================
+// 7. Styled Components: Использование пропсов (стр. 12)
+// ==========================================
+const BlockContainer7 = styled.div`
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid gray;
+`;
+
+const BlockButton7 = styled.button`
+  padding: 10px;
+  font-size: 16px;
+`;
+
+export function BlockTask7() {
+  return (
+    <BlockContainer7>
+      <BlockButton7 disabled>Кнопка 1 (Disabled)</BlockButton7>
+      <BlockButton7>Кнопка 2</BlockButton7>
+      <BlockButton7 type="reset">Кнопка 3 (Reset)</BlockButton7>
+    </BlockContainer7>
+  );
+}
+
+// ==========================================
+// 8. Styled Components: Условный рендеринг (стр. 13)
+// ==========================================
+const BlockContainer8 = styled.div`
+  padding: 20px;
+  border: 2px solid black;
+`;
+
+const WarnButton = styled.button`
+  background-color: ${props => (props.warn ? 'yellow' : 'green')};
+  color: ${props => (props.warn ? 'red' : 'white')};
+  padding: 10px;
+  margin: 5px;
+  font-weight: bold;
+`;
+
+export function BlockTask8() {
+  return (
+    <BlockContainer8>
+      <WarnButton>Обычная кнопка</WarnButton>
+      <WarnButton warn>Кнопка с Warn</WarnButton>
+    </BlockContainer8>
+  );
+}
+
+// ==========================================
+// 9. Styled Components: Расширенная стилизация (стр. 14)
+// ==========================================
+const DIVA = styled.div`
+  width: 150px;
+  height: 150px;
+  background-color: yellow;
+  border: 2px solid black;
+`;
+
+const DIVB = styled(DIVA)`
+  background-color: green;
+  border-width: 3px;
+`;
+
+const Container14 = styled.div`
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background-color: #eee;
+`;
+
+export function Block1Task9() {
+  return (
+    <Container14>
+      <DIVA>DIVA 1</DIVA>
+      <DIVB>DIVB</DIVB>
+      <DIVA>DIVA 2</DIVA>
+    </Container14>
+  );
+}
+
+// ==========================================
+// 10-13. CSS Modules (Всё вместе из последних уроков)
+// Сборка приложения Inputs
+// ==========================================
+export function InputsTask10() {
+  return (
+    <>
+      <input type="text" className={inputsStyles.input1} placeholder="Input 1" />
+      <input type="text" className={inputsStyles.input2} placeholder="Input 2" />
+      <input type="text" className={inputsStyles.input3} placeholder="Input 3" />
+    </>
+  );
+}
+
+export function AppModulesFinal() {
+  return (
+    <div className={appStyles.appWrapper}>
+      <h2 className={appStyles.appTitle}>Модули CSS - Инпуты</h2>
+      <div className={appStyles.inputsContainer}>
+        <InputsTask10 />
+      </div>
+    </div>
+  );
+}
+
+// Главный компонент, который рендерит все задания на одной странице для проверки
+export default function App() {
+  return (
+    <div style={{ padding: '40px', display: 'flex', flexDirection: 'column', gap: '40px' }}>
+      <section><h3>Задание 1: Глобальный CSS</h3><Task1GlobalCSS /></section>
+      <section><h3>Задание 2: Объекты стилей</h3><Task2ObjectStyles /></section>
+      <section><h3>Задание 3: Экспорт объектов</h3><Task3ExternalObjectStyles /></section>
+      <section><h3>Задание 4: Inline атрибуты</h3><Task4DirectInlineStyles /></section>
+      <section><h3>Задание 5: Переменные</h3><Task5VariableStyles /></section>
+      <section><h3>Задание 6: Styled Components</h3><Task6StyledComponents /></section>
+      <section><h3>Задание 7: Styled Props (Block)</h3><BlockTask7 /></section>
+      <section><h3>Задание 8: Условный рендеринг</h3><BlockTask8 /></section>
+      <section><h3>Задание 9: Наследование (Block1)</h3><Block1Task9 /></section>
+      <section><h3>Задания 10-13: CSS Modules (App)</h3><AppModulesFinal /></section>
+    </div>
+  );
+}

@@ -1,0 +1,24 @@
+.commonInput {
+    /* Импортируем стили тени из App.module.css */
+    composes: beautyShadow from "./App.module.css";
+    font-size: 16px;
+    border: 1px solid #ccc;
+}
+
+.input1 {
+    composes: commonInput;
+    border-color: red;
+    background-color: #ffe6e6;
+}
+
+.input2 {
+    composes: commonInput;
+    border-color: green;
+    background-color: #e6ffe6;
+}
+
+.input3 {
+    composes: commonInput;
+    border-color: blue;
+    background-color: #e6e6ff;
+}
