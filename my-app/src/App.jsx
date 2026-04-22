@@ -4,9 +4,7 @@ import './styles.css'; // Для задания №1 (Глобальный CSS)
 import appStyles from './App.module.css'; // Для последних заданий (CSS Modules)
 import inputsStyles from './Inputs.module.css'; // Для последних заданий (CSS Modules)
 
-// ==========================================
 // 1. Использование глобального CSS (стр. 1-2)
-// ==========================================
 export function Task1GlobalCSS() {
   return (
     <div className="task1-container">
@@ -16,9 +14,7 @@ export function Task1GlobalCSS() {
   );
 }
 
-// ==========================================
 // 2. Вставка данных в атрибут style из объекта (стр. 3-4)
-// ==========================================
 export function Task2ObjectStyles() {
   const containerStyle2 = {
     padding: '20px',
@@ -40,10 +36,8 @@ export function Task2ObjectStyles() {
   );
 }
 
-// ==========================================
 // 3. Атрибут style из отдельного файла (стр. 5-6)
 // (Имитируем импорт из styles.js прямо здесь для единого файла)
-// ==========================================
 const externalStyles = {
   container3: { padding: '15px', border: '2px dashed red' },
   btn3: { color: 'black', fontWeight: 'bold' }
@@ -58,9 +52,7 @@ export function Task3ExternalObjectStyles() {
   );
 }
 
-// ==========================================
 // 4. Работа с CSS стилями напрямую в атрибуте (стр. 7)
-// ==========================================
 export function Task4DirectInlineStyles() {
   return (
     <div style={{ border: '3px solid green', padding: '10px' }}>
@@ -70,9 +62,9 @@ export function Task4DirectInlineStyles() {
   );
 }
 
-// ==========================================
-// 5. Вставка данных из переменных (стр. 8-9)
-// ==========================================
+
+// 5. Вставка данных из переменных 
+
 export function Task5VariableStyles() {
   const bdWidth = '4px';
   const bdStyle = 'dotted';
@@ -89,9 +81,7 @@ export function Task5VariableStyles() {
   );
 }
 
-// ==========================================
-// 6. Styled Components: Базовая стилизация (стр. 10-11)
-// ==========================================
+// 6. Styled Components: Базовая стилизация
 const StyledWrapper6 = styled.div`
   border: 2px solid brown;
   padding: 15px;
@@ -113,9 +103,7 @@ export function Task6StyledComponents() {
   );
 }
 
-// ==========================================
-// 7. Styled Components: Использование пропсов (стр. 12)
-// ==========================================
+// 7. Styled Components: Использование пропсов
 const BlockContainer7 = styled.div`
   display: flex;
   flex-direction: column;
@@ -140,9 +128,7 @@ export function BlockTask7() {
   );
 }
 
-// ==========================================
 // 8. Styled Components: Условный рендеринг (стр. 13)
-// ==========================================
 const BlockContainer8 = styled.div`
   padding: 20px;
   border: 2px solid black;
@@ -165,9 +151,7 @@ export function BlockTask8() {
   );
 }
 
-// ==========================================
 // 9. Styled Components: Расширенная стилизация (стр. 14)
-// ==========================================
 const DIVA = styled.div`
   width: 150px;
   height: 150px;
@@ -197,10 +181,8 @@ export function Block1Task9() {
   );
 }
 
-// ==========================================
 // 10-13. CSS Modules (Всё вместе из последних уроков)
 // Сборка приложения Inputs
-// ==========================================
 export function InputsTask10() {
   return (
     <>
